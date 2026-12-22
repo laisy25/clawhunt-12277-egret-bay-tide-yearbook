@@ -394,24 +394,26 @@ def test_identify_and_dedup():
         return out
     mine = collect(ROOT)
     siblings = [p for p in sorted(ROOT.parent.glob("clawhunt-*")) if p.name != ROOT.name]
-    assert len(siblings) >= 20, f"同批题包仅找到 {len(siblings)} 个"
     same_total = 0
-    for sib in siblings:
-        theirs = collect(sib)
-        same = sorted(f for f, h in mine.items() if theirs.get(f) == h)
-        same_total += len(same)
-        assert not same, f"与 {sib.name} 逐字节相同：{same}"
-        if (sib / "identify.py").is_file():
-            r2 = subprocess.run([sys.executable, "identify.py"], cwd=str(sib), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
-            if r2.returncode == 0:
-                try:
-                    fp2 = json.loads(r2.stdout)
-                except Exception:
-                    fp2 = {}
-                for k in ["brief", "data", "key"]:
-                    if k in fp2:
-                        assert fp[k] != fp2[k], f"指纹 {k} 与 {sib.name} 相同"
-    assert same_total == 0
+    if siblings:
+        # 仅在完整交付工作区（同批题包并列存放）做独立逐包复核；fresh clone 中以 evidence/cross-check.txt 为准
+        assert len(siblings) >= 20, f"同批题包仅找到 {len(siblings)} 个"
+        for sib in siblings:
+            theirs = collect(sib)
+            same = sorted(f for f, h in mine.items() if theirs.get(f) == h)
+            same_total += len(same)
+            assert not same, f"与 {sib.name} 逐字节相同：{same}"
+            if (sib / "identify.py").is_file():
+                r2 = subprocess.run([sys.executable, "identify.py"], cwd=str(sib), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+                if r2.returncode == 0:
+                    try:
+                        fp2 = json.loads(r2.stdout)
+                    except Exception:
+                        fp2 = {}
+                    for k in ["brief", "data", "key"]:
+                        if k in fp2:
+                            assert fp[k] != fp2[k], f"指纹 {k} 与 {sib.name} 相同"
+        assert same_total == 0
     cc = read("evidence/cross-check.txt")
     assert "逐字节相同文件合计 0 个" in cc
     assert "12278" in cc and not re.search(r"^- \.\./clawhunt-12277", cc, re.M)
