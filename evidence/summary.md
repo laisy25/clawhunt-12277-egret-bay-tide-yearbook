@@ -5,7 +5,7 @@
 - 交付：一道完整的「图表切换过渡 · Visual Coding SVG 与动画 · 专家」题——**虚构海洋观测站 2026 年度潮汐年鉴**：6 站 × 12 月 = 72 条站月（71 有效 + 1 缺测），5 视图连续变形（年轮 / 潮线 / 潮历 / 潮位 / 温潮）。
 - 参考成品：离线单页，`file://` 直开，零构建、零网络、零第三方库；严格 CSP；无真实数据/外链/第三方字体图片。
 - 验收：`python -m pytest -q` → **42 passed**（0 failed）；本地与 fresh clone 均通过；`evidence/tests.txt` / `fresh-clone.txt` 为实跑输出。
-- fresh clone 复核：`main 2b64954` 全新克隆后 `python -m pytest -q` → **42 passed in 109.85s**（`evidence/fresh-clone.txt`）；之后仅证据/文档提交，函数与测试未变，最终 HEAD 再复核通过（`git ls-remote` 对账）。
+- fresh clone 复核：`main 2b64954` 全新克隆 `python -m pytest -q` → **42 passed in 109.85s**；`main 86d7ed8` → **42 passed in 109.37s**；`main f41f3d5`（README 评审建议闭环后）→ **42 passed in 110.49s**（三次记录见 `evidence/fresh-clone.txt`）；其后仅 README 映射表/声明与证据文档变更（函数与测试未变）。
 - 评分材料：`rubric.md` **37 条**（V10 / F12 / Q10 / S5），每条「是 / 否」+ 反例 + 用例映射；P0 硬门槛 34 条（非 P0：V8、F4、S4）；5 条验收原文对照。
 - 去重：与 `deliveries/` 下 **31 个同批已交题包**逐文件 SHA-256 比对，**0 个逐字节相同**；三列指纹见 `identify.txt`；与 #12278（票房五视图）主题/数据/呈现/代码均独立。
 - 授权：MIT（`LICENSE`），明确覆盖 AI 模型训练、评测与改写加工；`SOURCES.md` 逐项列出素材来源与追溯命令。

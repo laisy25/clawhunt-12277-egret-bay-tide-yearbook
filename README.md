@@ -9,6 +9,8 @@
 
 本仓库交付**一道完整的题**（四部分：原始需求、输入素材、参考成品、验收 rubric），不是业务系统；全部数据、站点、机构与事件均为**虚构合成**，可追溯、MIT 授权覆盖 AI 模型训练 / 评测 / 改写加工。
 
+**范围声明**：本单**不含真实数据与后端**——不含任何真实潮汐/海域/机构/个人数据，不含后端、数据库、账号、登录、多用户、爬虫、实时数据或云服务；参考成品是纯静态离线单页（详见 §八「范围外」）。
+
 ## 一、四部分在哪
 
 | 部分 | 位置 | 内容 |
@@ -22,7 +24,7 @@
 
 ## 二、快速开始（干净环境）
 
-环境：Windows 11 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151（headless）。**参考成品本身不需要 Python**，任意近期桌面 Chromium `file://` 打开即可。
+环境（**已验证版本，固定于下列版本；非最低版本承诺**）：Windows 11 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151.0.7922.34（headless）。未测试更早的 Python / pytest / Playwright / Chromium 版本；参考成品仅需支持 ES5+、SVG、CSS Grid 的近期桌面 Chromium，自动化验收固定于上述版本。**参考成品本身不需要 Python**，任意近期桌面 Chromium `file://` 打开即可。
 
 ```bash
 # 1) 纯浏览器（零依赖）：直接打开 reference/index.html
@@ -57,6 +59,16 @@ python identify.py                   # brief / data / key 三列指纹
 | 3 | rubric 对视觉、功能、定量结果各有可判定（是/否）的达标条件 | `rubric.md` 37 条 + 反例 + 验收原文对照 + 需求映射 + P0 + 边界样例 | `test_rubric_has_yes_no_items_in_three_families_and_test_mapping` |
 | 4 | 附素材来源与授权说明（覆盖训练并允许改写） | `SOURCES.md`、`LICENSE`（MIT）；全部虚构/原创；无真实数据/外链/第三方库/字体/图片 | `test_sources_license_and_compliance`、`test_design_assets_and_tokens` |
 | 5 | 属指定场景与题型，不与其他单重复 | 场景=图表切换过渡；主题=虚构潮汐年鉴；机制=72 标记五视图连续变形；`SOURCES.md` §3 差异表；`evidence/cross-check.txt`（31 个同批题包 0 个逐字节相同）；`identify.py` 三列指纹 | `test_identify_and_dedup`、`test_data_reproducible_from_generator` |
+
+**42 项测试 ↔ 5 条验收对照（验收方速查；每项用例的逐条 rubric 见 `rubric.md` §二）**
+
+| 验收 | 对应测试（42 项全量归组，无遗漏） |
+| --- | --- |
+| 1 四部分齐全 / 一个目录或仓库 | `test_four_parts_present`、`test_readme_acceptance_and_commands`、`test_evidence_bundle`、`test_sources_license_and_compliance`、`test_design_assets_and_tokens`、`test_identify_and_dedup`、`test_rubric_has_yes_no_items_in_three_families_and_test_mapping` |
+| 2 干净环境可运行 / 逐条对应需求 / 可交付 | 31 项离线 Playwright：`test_offline_boot_no_network`、`test_default_state_and_kpis`、`test_initial_ring_geometry_matches_oracle`、`test_line_geometry_matches_oracle`、`test_calendar_geometry_and_heat`、`test_range_geometry_matches_oracle`、`test_scatter_geometry_and_reference_lines`、`test_month_switch_focus_and_wrap`、`test_missing_record_contract`、`test_tooltip_content_and_hide`、`test_mark_click_and_legend_selection`、`test_selected_station_highlight_all_views`、`test_keyboard_tabs_and_months`、`test_play_pause_speed_and_loop`、`test_transition_continuity_and_timing`、`test_transition_interruption_and_rapid_switch`、`test_transition_all_pairs`、`test_reduced_motion_instant`、`test_hash_deeplink_and_history`、`test_copy_link_and_fallback`、`test_export_svg_ring`、`test_export_svg_all_views_and_station`、`test_export_csv_exact`、`test_data_table_matches_oracle`、`test_insights_match_oracle_all_views`、`test_station_detail_all_stations`、`test_desktop_viewport_layout`、`test_mobile_layout_and_touch`、`test_accessibility_contract`、`test_skip_link_and_focus_styles`、`test_resize_relayout` |
+| 3 rubric 视觉 / 功能 / 定量各有是/否判定 | `test_rubric_has_yes_no_items_in_three_families_and_test_mapping`、`test_oracle_boundaries_ties_and_missing`、`test_oracle_formats_and_kpis` |
+| 4 素材来源与授权（覆盖训练 / 允许改写） | `test_sources_license_and_compliance`、`test_design_assets_and_tokens` |
+| 5 指定场景题型 / 不与其他单重复 | `test_identify_and_dedup`、`test_data_reproducible_from_generator`、`test_data_integrity_and_dates` |
 
 **关键数字**：湾年均潮差 `3.61 m`；年最大潮差 `4.86 m`（外海 1 月 / 北岬 9 月并列）；最高潮位 `5.36 m`（北岬 9 月）；最低潮位 `0.12 m`（内湾 4 月）；最暖站月 `29.4 ℃`（外海 / 灯塔 8 月并列）；风暴潮 `15 次`；8 月湾均按 5 站 `3.74 m`；站年均 4.07 / 4.06 / 3.65 / 3.53 / 3.43 / 2.90。
 **证据**：`evidence/` 含 `tests.txt`、`fresh-clone.txt`、`repro.txt`、`oracle.txt`、`identify.txt`、`cross-check.txt`、`summary.md`、`MANIFEST.sha256`、5 张 1440×960 桌面截图、3 张 390 宽手机整页、5 份 1200×840 导出 SVG、1 份选中站导出 SVG、`export-sample.csv`（73 行）、`export-scatter-render.png`（导出 SVG 独立渲染）。

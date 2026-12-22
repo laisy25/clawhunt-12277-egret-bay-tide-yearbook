@@ -1,2 +1,7 @@
-..........................................                               [100%]
+# fresh clone 复核（git clone --depth 1；本机 Win11 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151.0.7922.34；离线）
+## main 2b64954
 42 passed in 109.85s (0:01:49)
+## main 86d7ed8（最终本地实跑与清单之后）
+42 passed in 109.37s (0:01:49)
+## main f41f3d5（README 评审建议闭环之后）
+42 passed in 110.49s (0:01:50)
