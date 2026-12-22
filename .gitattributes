@@ -1,4 +1,2 @@
-* text=auto eol=lf
+* -text
 *.png binary
-*.svg text eol=lf
-*.csv -text

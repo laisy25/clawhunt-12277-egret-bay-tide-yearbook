@@ -276,10 +276,10 @@ def clock_app(browser):
     ctx = _make_context(browser)
     page = ctx.new_page()
     errors = _attach(page)
-    page.clock.install()
+    page.clock.install(time="2026-12-22T00:00:00Z")
     a = App(page, errors, clock=True).goto()
-    page.wait_for_timeout(120)
-    page.clock.pause_at(page.evaluate("new Date().toISOString()"))
+    # 固定起点：跳到一个未来的整点并暂停，避免实时时钟与 pause_at 的竞争（Cannot fast-forward to the past）。
+    page.clock.pause_at("2026-12-22T00:00:10Z")
     yield a
     assert not a.errors, f"页面出现错误：{a.errors}"
     ctx.close()
@@ -301,10 +301,9 @@ def reduced_app(browser):
     ctx = _make_context(browser, reduced_motion="reduce")
     page = ctx.new_page()
     errors = _attach(page)
-    page.clock.install()
+    page.clock.install(time="2026-12-22T00:00:00Z")
     a = App(page, errors, clock=True).goto()
-    page.wait_for_timeout(120)
-    page.clock.pause_at(page.evaluate("new Date().toISOString()"))
+    page.clock.pause_at("2026-12-22T00:00:10Z")
     yield a
     assert not a.errors, f"页面出现错误：{a.errors}"
     ctx.close()
