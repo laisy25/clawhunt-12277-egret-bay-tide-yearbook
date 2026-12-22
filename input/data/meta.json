@@ -1,0 +1,86 @@
+{
+  "slug": "egret-bay-tide-2026",
+  "year": 2026,
+  "title": "一湾潮水",
+  "subtitle": "2026 鹭湾潮汐年鉴",
+  "institution": "鹭湾海洋观测站",
+  "institution_en": "EGRET BAY MARINE OBSERVATORY",
+  "datum": "站基面（理论最低潮面）",
+  "units": {
+    "tide": "m",
+    "sst": "℃"
+  },
+  "stations": 6,
+  "records": 72,
+  "valid_records": 71,
+  "months": [
+    {
+      "month": 1,
+      "label": "1 月",
+      "days": 31
+    },
+    {
+      "month": 2,
+      "label": "2 月",
+      "days": 28
+    },
+    {
+      "month": 3,
+      "label": "3 月",
+      "days": 31
+    },
+    {
+      "month": 4,
+      "label": "4 月",
+      "days": 30
+    },
+    {
+      "month": 5,
+      "label": "5 月",
+      "days": 31
+    },
+    {
+      "month": 6,
+      "label": "6 月",
+      "days": 30
+    },
+    {
+      "month": 7,
+      "label": "7 月",
+      "days": 31
+    },
+    {
+      "month": 8,
+      "label": "8 月",
+      "days": 31
+    },
+    {
+      "month": 9,
+      "label": "9 月",
+      "days": 30
+    },
+    {
+      "month": 10,
+      "label": "10 月",
+      "days": 31
+    },
+    {
+      "month": 11,
+      "label": "11 月",
+      "days": 30
+    },
+    {
+      "month": 12,
+      "label": "12 月",
+      "days": 31
+    }
+  ],
+  "missing": [
+    {
+      "station": "s4",
+      "month": 8,
+      "reason": "8 月 12 日风暴潮损毁盐田栈桥，整月停测"
+    }
+  ],
+  "note": "全部站点、站名、观测值与事件均为虚构合成，不对应任何真实海域、机构或事件。"
+}

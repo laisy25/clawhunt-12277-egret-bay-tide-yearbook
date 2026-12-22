@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="一湾潮水 · 2026 鹭湾潮汐年鉴：6 个虚构站点 × 12 个月，五种视图连续变形的离线数据故事。">
+  <title>一湾潮水 · 2026 鹭湾潮汐年鉴</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-view="ring" data-month="9" data-station="" data-animating="false" data-playing="false" data-ready="false">
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" focusable="false">
+            <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M7 20c4-5 8 5 12 0s8 5 12 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M8 25c4-4 7 4 11 0s7 4 11 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="20" cy="10" r="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <b>鹭湾海洋观测站</b>
+          <span>EGRET BAY MARINE OBSERVATORY</span>
+        </div>
+      </div>
+      <p class="issue">2026 年度观测 · 潮汐年鉴 <span class="issue-no">NO. 01</span></p>
+      <div class="actions">
+        <button type="button" class="btn" data-testid="export-svg">导出 SVG</button>
+        <button type="button" class="btn" data-testid="export-csv">导出 CSV</button>
+        <button type="button" class="btn btn-ghost" data-testid="copy-link">复制链接</button>
+      </div>
+    </header>
+    <p class="statusline"><span data-testid="link-status" role="status" aria-live="polite"></span><span data-testid="export-status" role="status" aria-live="polite"></span></p>
+
+    <section class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">2026 ANNUAL TIDE REPORT <span class="eyebrow-dot">·</span> EGRET BAY</p>
+        <h1>一湾潮水<span class="dot">。</span></h1>
+        <p class="hero-sub">2026 鹭湾潮汐年鉴 <span class="sep">/</span> 六站 · 十二月</p>
+      </div>
+      <div class="hero-side">
+        <p class="lede">6 个站点、12 个月、72 条站月记录——同一条潮，五种看法：年轮、潮线、潮历、潮位、温潮。切换时，同一批潮差标记连续变形，像潮水转向，不像翻页。</p>
+        <p class="stamp"><span>鹭湾海洋观测站</span> 编印</p>
+      </div>
+    </section>
+
+    <section class="kpis" data-testid="kpis" aria-label="年度关键读数"></section>
+
+    <main id="main" class="layout" tabindex="-1">
+      <section class="card chart-card" aria-labelledby="chart-heading">
+        <div class="chart-head">
+          <div class="chart-head-copy">
+            <p class="eyebrow" data-testid="view-eyebrow">视图 1 / 5</p>
+            <h2 id="chart-heading" data-testid="chart-title">年轮 · 9 月</h2>
+            <p class="chart-sub" data-testid="view-subtitle"></p>
+          </div>
+          <div class="play-group">
+            <button type="button" class="btn btn-play" data-testid="play-toggle" aria-pressed="false">▶ 播放</button>
+            <label class="speed"><span class="sr-only">播放速度</span><select data-testid="speed-select" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+          </div>
+        </div>
+        <div class="tabs-row">
+          <div class="tabs" data-testid="view-tabs" role="tablist" aria-label="选择视图"></div>
+        </div>
+        <p class="insight" data-testid="insight"></p>
+        <div class="chart-wrap" data-testid="chart-wrap">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-heading" aria-describedby="chart-desc" tabindex="0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420"></svg>
+        </div>
+        <p class="hint" data-testid="view-hint"></p>
+        <div class="month-row">
+          <div class="months" data-testid="month-group" role="radiogroup" aria-label="选择月份"></div>
+        </div>
+        <p id="chart-desc" class="sr-only"></p>
+        <p class="live" data-testid="live-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="side">
+        <section class="card station-card" aria-labelledby="station-heading">
+          <div class="side-head">
+            <p class="eyebrow">站点档案 <span class="eyebrow-dot">·</span> STATION FILE</p>
+            <h2 id="station-heading" class="sr-only">站点档案</h2>
+          </div>
+          <div class="legend" data-testid="legend" role="group" aria-label="站点图例"></div>
+          <div class="station-detail" data-testid="station-detail" data-station="s1"></div>
+        </section>
+        <section class="card notes-card" aria-labelledby="notes-heading">
+          <p class="eyebrow">读图与口径 <span class="eyebrow-dot">·</span> NOTES</p>
+          <h2 id="notes-heading" class="sr-only">读图与口径</h2>
+          <ul class="notes">
+            <li><b>月最大潮差</b> = 最高潮位 − 最低潮位，保留 2 位；潮位以站基面起算。</li>
+            <li><b>年均潮差</b> = 有效站月潮差的算术平均；<b>距平</b> = 当月潮差 − 本站年均（均按 2 位小数相减）。</li>
+            <li><b>湾均</b> = 当月有效站点的算术平均；8 月盐田站缺测，按 5 站计，不补值、不连线。</li>
+            <li>并列：年最大潮差 4.86 m 由外海 1 月与北岬 9 月并列；5 月灯塔 / 盐田 3.88 m 并列；最暖站月 29.4 ℃ 由外海 / 灯塔 8 月并列；站内峰值并列取较早月。</li>
+            <li>全部站点、数值与事件均为虚构合成；无网络请求、无第三方库与外部字体。</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <section class="card table-card" aria-labelledby="table-heading">
+      <div class="table-head">
+        <div>
+          <p class="eyebrow">数据附表 <span class="eyebrow-dot">·</span> DATA APPENDIX</p>
+          <h2 id="table-heading">72 条站月记录</h2>
+        </div>
+        <button type="button" class="btn" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表</button>
+      </div>
+      <div id="data-table-wrap" data-testid="data-table-wrap" hidden>
+        <div class="table-scroll">
+          <table data-testid="data-table">
+            <caption data-testid="table-caption"></caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>鹭湾海洋观测站（虚构）· 2026 年度观测 · 数据为虚构合成，不对应任何真实海域、机构或事件。</p>
+      <p>参考成品：离线单页 · 手写 SVG · 零构建 · 零网络 · 无第三方库 / 字体 / 图片；素材与授权见 SOURCES.md / LICENSE。</p>
+    </footer>
+  </div>
+  <div class="tooltip" data-testid="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

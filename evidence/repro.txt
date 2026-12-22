@@ -1,0 +1,12 @@
+$ python input/generate.py --check
+[ok] 数据与生成器一致（4 个文件：tide-2026.csv / stations.json / meta.json / reference/data.js）
+
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+
+$ python identify.py
+{
+  "brief": "ab40eb17b5df1ca56f47ebd53153451cbaebe60e5abc110c9bbb12c128819f94",
+  "data": "b315941d6d11b6e6195246f81cdc4a34902798adf63932e46d6aa83918a58c5d",
+  "key": "7ceba1d6e5d9b1739ac112d30c34169cb47e5bbb32242a125ad62440f97036db"
+}
