@@ -37,6 +37,8 @@ python identify.py                   # brief / data / key 三列指纹
 ```
 
 > 测试依赖：`pip install pytest==9.2.0 playwright==1.62.0` + `python -m playwright install chromium`；不依赖 Docker、云 CI 或任何账号/密钥/网络。`input/data` 与 `reference/data.js` 由 `generate.py` 确定性生成；`evidence/tests.txt` 为实跑输出，`evidence/fresh-clone.txt` 为 fresh clone 复核输出。
+>
+> **实跑环境（仅此，不放大）**：Windows 11 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151.0.7922.34（headless，`offline=True`，`file://`）→ **42 passed**；fresh clone（`git clone` 后按 §八 命令）→ **42 passed**（`evidence/fresh-clone.txt`）。**Linux / macOS、Firefox / WebKit、真机未验证**，不提供其“实跑记录”；参考成品无平台相关代码，验收方可在 Linux/macOS 按 §八 同命令复跑（预期 42 passed），或按 §八 纯浏览器 5 步最小验收，详见 §八「兼容性与降级声明」。
 
 ## 三、题包导览
 
@@ -92,6 +94,7 @@ python identify.py                   # brief / data / key 三列指纹
   ```
   预期末四行：`[ok] 数据与生成器一致…`、`[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）`、`42 passed in …s`、`[ok] MANIFEST.sha256 与磁盘一致（NN 个文件）`。
 - **纯浏览器 5 步最小验收**：打开 `reference/index.html` → 看年轮 · 9 月 → 依次点「潮线 / 潮历 / 潮位 / 温潮」→ 点 1 月、8 月、12 月 → 点图例「北岬站」、导出 SVG/CSV、复制链接 → 缩到 390 宽看单栏；期望：标记连续变形、8 月盐田缺测、并列与数字与 `brief.md` §4 一致。
+- **兼容性与降级声明**：参考成品只依赖标准 HTML/CSS/SVG/ES5+ 与系统字体栈，无平台分支、无第三方库、无网络请求。已实跑仅 Windows 11 + Chromium 151；Linux/macOS 预期通过同一 pytest（未实跑，不提供记录）；Firefox/WebKit 未验证，替代验收为上述纯浏览器 5 步；字体缺失回退通用宋体/无衬线（布局与层级保持，字形略异）；剪贴板 API 不可用/被拒时降级 `execCommand('copy')`，再失败提示手动复制；`prefers-reduced-motion` 生效；非法 URL 参数逐项回退并写回规范 hash。
 - **范围外**：后端/数据库/账号/登录/多用户/爬虫/实时数据/地图/多语言/深浅主题切换/原生 App/Docker/CI；不替换真实海域或真实观测；不做与本题无关的额外业务系统。
 - **已知限制**：视觉气质（V1/V2/V10）需人工对照参考图；`analysis` 仅覆盖实现所声明的 Chromium 151；系统字体缺失时回退到通用宋体/无衬线，字形会略有差异；导出 SVG 的排版按 1200×840 固定，不随屏幕尺寸变化。
 
